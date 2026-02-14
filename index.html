@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🎈 泡泡纸模拟器 - 超解压小游戏</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+      font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+    
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 95vw;
+      max-height: 95vh;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    #stats {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+      padding: 15px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border-radius: 15px;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-label {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-bottom: 5px;
+    }
+    
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    
+    #gameCanvas {
+      border: 3px solid #667eea;
+      border-radius: 15px;
+      display: block;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e3f2fd 0%, #fff 100%);
+      box-shadow: inset 0 0 20px rgba(102, 126, 234, 0.1);
+    }
+    
+    #controls {
+      margin-top: 15px;
+      text-align: center;
+    }
+    
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    #combo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4rem;
+      font-weight: bold;
+      color: #ff6b6b;
+      text-shadow: 0 0 20px rgba(255, 107, 107, 0.8);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    #combo.show {
+      opacity: 1;
+    }
+    
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      .stat-value {
+        font-size: 1.3rem;
+      }
+      
+      button {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎈 泡泡纸模拟器</h1>
+    
+    <div id="stats">
+      <div class="stat-item">
+        <div class="stat-label">已戳破</div>
+        <div class="stat-value" id="popped">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">总数</div>
+        <div class="stat-value" id="total">0</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">连击</div>
+        <div class="stat-value" id="comboCount">0</div>
+      </div>
+    </div>
+    
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="controls">
+      <button onclick="game.reset()">🔄 重置泡泡纸</button>
+      <button onclick="toggleSound()">🔊 音效: <span id="soundStatus">开</span></button>
+    </div>
+  </div>
+  
+  <div id="combo">COMBO x<span id="comboNum">0</span>!</div>
+  
+  <script src="game.js"></script>
+</body>
+</html>
